@@ -1,6 +1,7 @@
 // Apple Silicon 칩을 모듈 박스와 비교 패널로 렌더링하는 브라우저 코드
 import { chips } from './data.js';
 import { mountChipChat } from './chatbot.js';
+import { mountScrollUnfold } from './scroll-unfold.js';
 import { pageCopy, translations, variantNotes } from './translations.js';
 import { getLocalStorage, readStoredJson, readStoredValue, removeStoredValue, writeStoredValue } from './storage.js';
 import { createJevIntentState, getJevIntent, getJevSectionOrder, recordJevSignal, updateSelectedChips } from './jev-personalization.js';
@@ -273,4 +274,5 @@ const chipChat = mountChipChat({
 });
 $('#languageSelect').addEventListener('change', () => chipChat.refresh());
 renderJourney(); renderCatalog(); renderCompare(); renderKnowledgeMap(); applyLanguage(); applyOmniMode(); saveOmniProfile(); registerWebMCP();
+mountScrollUnfold($('#journeyTrack'));
 queueAdaptiveLayout(getJevIntent(personalizationState));
