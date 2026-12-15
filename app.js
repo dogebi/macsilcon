@@ -45,7 +45,7 @@ const $ = selector => document.querySelector(selector);
 const chipByName = name => chips.find(chip => chip.name === name);
 
 const moduleKeyForLabel = label => label.startsWith('CPU') ? 'cpu' : label.startsWith('GPU') ? 'gpu' : label.startsWith('NEURAL') ? 'neural' : label.startsWith('UNIFIED') ? 'memory' : 'media';
-function moduleMarkup([label, value, score, tone], compact = false) { return `<div class="module ${tone} ${compact ? 'compact' : ''}" data-module="${moduleKeyForLabel(label)}"><span class="module-port"></span><div class="module-label">${label}</div><strong>${value}</strong><small>${score}% ILLUSTRATIVE INDEX</small><i style="--fill:${Math.min(Number(score) / 4, 100)}%"></i></div>`; }
+function moduleMarkup([label, value, score, tone], compact = false) { return `<div class="module ${tone} ${compact ? 'compact' : ''}" data-module="${moduleKeyForLabel(label)}"><span class="module-port"></span><div class="module-label">${label}</div><strong>${value}</strong><small>${score ?? 'N/A'} / ILLUSTRATIVE INDEX</small><i style="--fill:${Math.min(Number(score) / 4, 100)}%"></i></div>`; }
 function applyPersonalizedFocus() {
   const focusModule = personalizationEnabled ? personalizationState.focusModule : null;
   if (focusModule) document.body.dataset.focusModule = focusModule;
@@ -60,7 +60,7 @@ function applyPersonalizedFocus() {
   const detail = $('#mapFocusDetail');
   const chip = chipByName(mapChipActive || 'M1');
   if (detail && chip) detail.innerHTML = focusModule
-    ? (focusedMetricIndexes[focusModule] || []).map(index => `<div><span>${metricNames[index]}</span><b>${chip.metrics[index]}</b><small>ILLUSTRATIVE INDEX</small></div>`).join('')
+    ? (focusedMetricIndexes[focusModule] || []).map(index => `<div><span>${metricNames[index]}</span><b>${chip.metrics[index] ?? 'N/A'}</b><small>ILLUSTRATIVE INDEX</small></div>`).join('')
     : '';
 }
 function chipMarkup(chip, compact = false) { return `<div class="chip-shell ${compact ? 'compact-shell' : ''}"><div class="chip-shell-head"><b>${chip.name}</b><span>${chip.type}</span><em>${chip.year}</em></div><div class="chip-bus"></div><div class="module-grid">${chip.blocks.map(block => moduleMarkup(block, compact)).join('')}</div><div class="chip-shell-foot"><span>UNIFIED ARCHITECTURE</span><span>${chip.blocks.length} MODULES</span></div></div>`; }
@@ -89,14 +89,15 @@ function renderCompare() {
     const control = ['cpu', 'gpu', 'neural'].includes(module);
     const tag = control ? 'button' : 'div';
     const actionLabel = control ? `${t('moduleCompare')}: ${t(module)}` : '';
-    return `<${tag} ${control ? `type="button" aria-label="${actionLabel}" aria-pressed="${personalizationState.focusModule === module}"` : ''} class="compare-module ${tone}" data-module="${module}"><div><span>${label}</span><strong>${value}</strong></div><small>${score} / ILLUSTRATIVE INDEX</small><i><b style="width:${Math.min(Number(score) / 4, 100)}%"></b></i></${tag}>`;
+    return `<${tag} ${control ? `type="button" aria-label="${actionLabel}" aria-pressed="${personalizationState.focusModule === module}"` : ''} class="compare-module ${tone}" data-module="${module}"><div><span>${label}</span><strong>${value}</strong></div><small>${score ?? 'N/A'} / ILLUSTRATIVE INDEX</small><i><b style="width:${Math.min(Number(score) / 4, 100)}%"></b></i></${tag}>`;
   }).join('')}</div></article>`).join('');
   applyPersonalizedFocus();
 }
 let mapChipActive = 'M1';
 function renderKnowledgeMap() {
   const chip = chipByName(mapChipActive) || chips[0];
-  const average = Math.round(chip.metrics.reduce((sum, value) => sum + value, 0) / chip.metrics.length);
+  const availableMetrics = chip.metrics.filter(Number.isFinite);
+  const average = availableMetrics.length ? Math.round(availableMetrics.reduce((sum, value) => sum + value, 0) / availableMetrics.length) : 'N/A';
   $('#mapChipName').textContent = chip.name;
   $('#mapAverageIndex').textContent = average;
   const source = chip.sourceUrl ? `<a class="map-source" href="${chip.sourceUrl}" target="_blank" rel="noopener">${t('officialSpecs')}</a>` : '';
