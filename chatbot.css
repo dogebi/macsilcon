@@ -1,0 +1,44 @@
+/* 기존 CRT 토큰을 사용해 칩 도우미의 고정 패널과 모바일 배치를 정의한다. */
+.silicon-chat-toggle,.silicon-chat button,.silicon-chat input { font:inherit; }
+.silicon-chat-toggle { position:fixed; right:28px; bottom:78px; z-index:50; min-height:44px; padding:11px 16px; border:1px solid var(--green); border-radius:3px; color:var(--green); background:var(--panel); box-shadow:0 0 20px #20ff9115; cursor:pointer; }
+.silicon-chat-toggle[aria-expanded="true"] { background:#123323; }
+.silicon-chat { position:fixed; right:28px; bottom:134px; z-index:51; display:flex; flex-direction:column; width:min(420px,calc(100vw - 32px)); height:min(610px,calc(100dvh - 158px)); border:1px solid var(--line); border-top:2px solid var(--green); border-radius:6px; background:var(--panel); color:var(--ink); box-shadow:0 16px 64px #000c,0 0 24px #20ff9110; font:12px/1.6 var(--mono); overflow:hidden; }
+.silicon-chat[hidden] { display:none; }
+.silicon-chat-header { display:flex; flex-shrink:0; gap:10px; align-items:center; padding:16px; border-bottom:1px solid var(--line); background:var(--panel-2); }
+.silicon-chat-header > div { flex:1; min-width:0; }
+.silicon-chat-header strong { display:block; color:var(--green); font-size:15px; }
+.silicon-chat-header small { display:block; margin-top:3px; color:#a3bdb0; font-size:10px; }
+.silicon-chat button { min-height:36px; padding:6px 10px; border:1px solid var(--line); border-radius:3px; background:var(--panel-2); color:var(--ink); cursor:pointer; }
+.silicon-chat-header button { flex-shrink:0; font-size:10px; }
+.silicon-chat .silicon-chat-close { min-width:36px; font-size:22px; line-height:1; }
+.silicon-chat button:hover,.silicon-chat-toggle:hover { border-color:var(--green); color:var(--green); }
+.silicon-chat button:disabled { opacity:.4; cursor:default; }
+.silicon-chat :focus-visible,.silicon-chat-toggle:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+.silicon-chat-messages { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:16px; scrollbar-color:var(--line) var(--panel); }
+.silicon-chat-bubble { margin-bottom:18px; padding-left:12px; border-left:2px solid var(--green); overflow-wrap:anywhere; }
+.silicon-chat-bubble > small { color:#a3bdb0; font-size:10px; }
+.silicon-chat-bubble p { margin:5px 0 0; white-space:pre-wrap; }
+.silicon-chat-bubble.is-user { margin-left:28px; padding:10px 12px; border-left-color:var(--cyan); background:#60d9ff09; }
+.silicon-chat-result { margin-top:12px; padding:12px; border:1px solid var(--line); background:var(--bg); }
+.silicon-chat-result h3 { margin:0; color:var(--cyan); font-size:16px; }
+.silicon-chat-result small { display:block; color:#a3bdb0; font-size:10px; }
+.silicon-chat-result dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:8px; margin:12px 0; font-size:10px; }
+.silicon-chat-result dt { color:#a3bdb0; }
+.silicon-chat-result dd { margin:0; text-align:right; }
+.silicon-chat-result a { color:var(--green); text-underline-offset:3px; }
+.silicon-chat .silicon-chat-compare { margin-top:12px; color:var(--green); }
+.silicon-chat-suggestions { display:flex; flex-wrap:wrap; flex-shrink:0; gap:6px; padding:10px 16px; border-top:1px solid var(--line); }
+.silicon-chat-suggestions button { font-size:10px; }
+.silicon-chat-form { display:flex; flex-shrink:0; gap:8px; padding:12px 16px; border-top:1px solid var(--line); }
+.silicon-chat input { min-width:0; width:100%; padding:10px; border:1px solid var(--line); border-radius:3px; color:var(--ink); background:var(--bg); }
+.silicon-chat input::placeholder { color:#a3bdb0; }
+.silicon-chat-form button { flex-shrink:0; color:var(--green); }
+@media(max-width:600px) {
+  .silicon-chat-toggle { right:16px; bottom:calc(72px + env(safe-area-inset-bottom)); }
+  .silicon-chat { right:16px; bottom:calc(126px + env(safe-area-inset-bottom)); height:min(600px,calc(100dvh - 142px - env(safe-area-inset-bottom))); }
+  .silicon-chat input { font-size:16px; }
+  .silicon-chat-header { padding:12px; gap:6px; }
+}
+@media(max-height:560px) {
+  .silicon-chat-suggestions { display:none; }
+}

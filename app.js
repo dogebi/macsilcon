@@ -1,8 +1,9 @@
 // Apple Silicon 칩을 모듈 박스와 비교 패널로 렌더링하는 브라우저 코드
 import { chips } from './data.js';
+import { mountChipChat } from './chatbot.js';
 import { pageCopy, translations, variantNotes } from './translations.js';
 import { getLocalStorage, readStoredJson, readStoredValue, removeStoredValue, writeStoredValue } from './storage.js';
-import { createJevIntentState, getJevIntent, recordJevSignal, updateSelectedChips } from './jev-personalization.js';
+import { createJevIntentState, getJevIntent, getJevSectionOrder, recordJevSignal, updateSelectedChips } from './jev-personalization.js';
 import { registerMacChipTools } from './webmcp.js';
 const metricNames = ['CPU SINGLE', 'CPU MULTI', 'GPU GRAPHICS', 'MEMORY BANDWIDTH', 'AI COMPUTE'];
 const focusedMetricIndexes = { cpu: [0, 1], gpu: [2], neural: [4] };
@@ -264,5 +265,12 @@ railLinks.forEach(link => link.addEventListener('click', () => trackOmni('sectio
 const railObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) railLinks.forEach(link => link.classList.toggle('active', railSectionByNode.get(entry.target) === link)); }), { rootMargin: '-35% 0px -55% 0px' });
 railSectionByNode.forEach((link, section) => railObserver.observe(section));
 railNav.append(railLinkById.get('top'));
+const chipChat = mountChipChat({
+  chips,
+  getLanguage: () => language,
+  getSelected: () => [...selected],
+  onCompare: names => { selected = names; renderCatalog(); renderCompare(); renderKnowledgeMap(); $('#compare').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+});
+$('#languageSelect').addEventListener('change', () => chipChat.refresh());
 renderJourney(); renderCatalog(); renderCompare(); renderKnowledgeMap(); applyLanguage(); applyOmniMode(); saveOmniProfile(); registerWebMCP();
 queueAdaptiveLayout(getJevIntent(personalizationState));
